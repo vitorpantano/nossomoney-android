@@ -37,6 +37,10 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);   // necessário para localStorage
         settings.setDatabaseEnabled(true);
+        // Sempre busca a versão mais recente do site (evita rodar código antigo do cache).
+        // Login e dados locais (localStorage/IndexedDB) não são afetados.
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        webView.clearCache(true);
 
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
